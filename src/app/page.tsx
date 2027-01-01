@@ -3,6 +3,7 @@ import Philosophy, { PHILOSOPHY_PHOTOS } from '@/components/home/Philosophy'
 import Programs, { FALLBACK_PROGRAMS } from '@/components/home/Programs'
 import WhyUs, { WHY_US_REASONS } from '@/components/home/WhyUs'
 import Gallery from '@/components/home/Gallery'
+import WeekHighlights from '@/components/home/WeekHighlights'
 import Testimonials from '@/components/home/Testimonials'
 import AdmissionsCta from '@/components/home/AdmissionsCta'
 import { PhotoPicker } from '@/lib/photos'
@@ -22,6 +23,14 @@ const HERO_PHOTOS = [
   '/images/students-uniform-outdoor-group.jpeg',
   '/images/students-cultural-day.jpeg',
   '/images/students-group-pavilion.jpeg',
+]
+
+// Shown first in the hero, ahead of the Content Studio slides. They are tall
+// photos, so `position` keeps the faces in view on wide screens.
+const FEATURED_SLIDES = [
+  { src: '/images/hero-week-school-group.webp', alt: 'Pupils in uniform gathered by the Brainy Kings and Queens Week posters', position: '50% 43%' },
+  { src: '/images/hero-week-career-costumes.webp', alt: 'Pupils dressed as a doctor, soldiers and other grown-ups', position: '50% 34%' },
+  { src: '/images/hero-week-cultural-wear.webp', alt: 'Young pupils in traditional and print outfits on the red carpet', position: '50% 40%' },
 ]
 
 const GALLERY_PHOTOS = [
@@ -49,9 +58,10 @@ export default async function HomePage() {
   // Photos added in the Content Studio come first; built-in photos fill the rest
   // without repeating anything already on the page.
   const photos = new PhotoPicker()
-  const heroSlides = slides.length
+  const otherSlides = slides.length
     ? photos.unique(slides.map((slide) => ({ id: slide.id, src: slide.image_url, alt: slide.alt_text })), (slide) => slide.src)
     : photos.pickMany(HERO_PHOTOS, 4).map((src) => ({ src, alt: 'Students at Brainy Kings & Queens' }))
+  const heroSlides = [...FEATURED_SLIDES, ...otherSlides]
 
   const programItems = programs.length
     ? programs.map((program) => ({ id: program.id, level: program.level, age: program.age_range, tagline: program.tagline, icon: program.icon, image: program.image_url }))
@@ -74,6 +84,7 @@ export default async function HomePage() {
       <Hero slides={heroSlides} section={section('hero')} />
       <Philosophy section={section('mission')} photos={philosophyPhotos} />
       <Programs items={programItems} section={section('programs')} />
+      <WeekHighlights />
       <WhyUs images={whyUsPhotos} />
       {gallery.length > 0 && <Gallery photos={gallery} section={section('gallery')} />}
       <Testimonials testimonials={testimonials} section={section('testimonials')} image={testimonialsPhoto} />
