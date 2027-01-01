@@ -202,7 +202,7 @@ const CTA = ['eyebrow', 'heading', 'body', 'cta_label', 'cta_href']
 
 export const pages: PageDef[] = [
   {
-    key: 'home', label: 'Home', path: '/', icon: 'home', cover: '/images/school-building.jpeg',
+    key: 'home', label: 'Home', path: '/', icon: 'home', cover: '/images/school-building.webp',
     description: 'The first impression: slideshow, philosophy, programs, campus life and parent stories.',
     sections: [
       { key: 'hero', label: 'Hero', description: 'Headline and button over the photo slideshow.', fields: ['heading', 'cta_label', 'cta_href'], collections: ['hero_slides'] },
@@ -214,7 +214,7 @@ export const pages: PageDef[] = [
     ],
   },
   {
-    key: 'about', label: 'About', path: '/about', icon: 'info', cover: '/images/students-large-group-photo.jpeg',
+    key: 'about', label: 'About', path: '/about', icon: 'info', cover: '/images/students-large-group-photo.webp',
     description: 'The school’s story, values, people and campus.',
     sections: [
       { key: 'hero', label: 'Hero', description: 'Headline with background photo.', fields: [...CTA, 'image_url'] },
@@ -226,7 +226,7 @@ export const pages: PageDef[] = [
     ],
   },
   {
-    key: 'curriculum', label: 'Curriculum', path: '/curriculum', icon: 'menu_book', cover: '/images/students-classroom-primary.jpeg',
+    key: 'curriculum', label: 'Curriculum', path: '/curriculum', icon: 'menu_book', cover: '/images/students-classroom-primary.webp',
     description: 'Teaching principles and the detailed programme journey.',
     sections: [
       { key: 'hero', label: 'Hero', description: 'Headline with background photo.', fields: [...TEXT, 'image_url'] },
@@ -237,7 +237,7 @@ export const pages: PageDef[] = [
     ],
   },
   {
-    key: 'admissions', label: 'Admissions', path: '/admissions', icon: 'how_to_reg', cover: '/images/student-uniform-portrait.jpeg',
+    key: 'admissions', label: 'Admissions', path: '/admissions', icon: 'how_to_reg', cover: '/images/student-uniform-portrait.webp',
     description: 'How families apply, plus the inquiry form.',
     sections: [
       { key: 'hero', label: 'Hero', description: 'Headline with photo.', fields: [...TEXT, 'image_url'] },

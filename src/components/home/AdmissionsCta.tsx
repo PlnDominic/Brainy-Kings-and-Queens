@@ -15,7 +15,7 @@ const HOME_DEFAULTS: Defaults = {
   label: 'Apply Now',
 }
 
-export default function AdmissionsCta({ section, phone, defaults = HOME_DEFAULTS, image = '/images/students-outdoor-play-1.jpeg', className = 'bg-white' }: {
+export default function AdmissionsCta({ section, phone, defaults = HOME_DEFAULTS, image = '/images/students-outdoor-play-1.webp', className = 'bg-white' }: {
   section?: PageSection
   phone?: string | null
   defaults?: Defaults

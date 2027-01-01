@@ -1,44 +1,47 @@
 // Keeps every page free of repeated photos.
 //
 // Several files in /public/images are near-identical copies of another photo
-// (e.g. students-classroom-fun.jpeg and students-classroom-fun-2.jpeg), so they
+// (e.g. students-classroom-fun.webp and students-classroom-fun-2.webp), so they
 // are treated as the same picture.
 
 /** Distinct school photos, roughly from most to least versatile. */
 export const PHOTO_POOL = [
-  '/images/students-large-group-photo.jpeg',
-  '/images/students-montessori-classroom.jpeg',
-  '/images/students-cultural-day.jpeg',
-  '/images/students-classroom-fun.jpeg',
-  '/images/students-classroom-primary.jpeg',
-  '/images/students-uniform-outdoor-group.jpeg',
-  '/images/students-smiling-closeup.jpeg',
-  '/images/students-teacher-outdoor.jpeg',
-  '/images/students-group-celebration.jpeg',
-  '/images/students-outdoor-play-1.jpeg',
-  '/images/students-outdoor-play-2.jpeg',
-  '/images/students-playground-trampoline.jpeg',
-  '/images/students-uniform-badges.jpeg',
-  '/images/teacher-student-mentorship.jpeg',
-  '/images/students-bench-outdoor.jpeg',
-  '/images/students-field-trip-bench.jpeg',
-  '/images/student-field-trip-bench-2.jpeg',
-  '/images/student-field-trip-tree.jpeg',
-  '/images/student-uniform-portrait.jpeg',
-  '/images/students-preschool-standing.jpeg',
-  '/images/students-preschool-twins.jpeg',
-  '/images/students-preschool-cubbies.jpeg',
-  '/images/students-preschool-lunch-closeup.jpeg',
-  '/images/students-preschool-lunch-group.jpeg',
-  '/images/students-school-building-front.jpeg',
-  '/images/school-building.jpeg',
-  '/images/students-group-pavilion.jpeg',
+  '/images/students-large-group-photo.webp',
+  '/images/students-montessori-classroom.webp',
+  '/images/students-cultural-day.webp',
+  '/images/students-classroom-fun.webp',
+  '/images/students-classroom-primary.webp',
+  '/images/students-uniform-outdoor-group.webp',
+  '/images/students-smiling-closeup.webp',
+  '/images/students-teacher-outdoor.webp',
+  '/images/students-group-celebration.webp',
+  '/images/students-outdoor-play-1.webp',
+  '/images/students-outdoor-play-2.webp',
+  '/images/students-playground-trampoline.webp',
+  '/images/students-uniform-badges.webp',
+  '/images/teacher-student-mentorship.webp',
+  '/images/students-bench-outdoor.webp',
+  '/images/students-field-trip-bench.webp',
+  '/images/student-field-trip-bench-2.webp',
+  '/images/student-field-trip-tree.webp',
+  '/images/student-uniform-portrait.webp',
+  '/images/students-preschool-standing.webp',
+  '/images/students-preschool-twins.webp',
+  '/images/students-preschool-cubbies.webp',
+  '/images/students-preschool-lunch-closeup.webp',
+  '/images/students-preschool-lunch-group.webp',
+  '/images/students-school-building-front.webp',
+  '/images/school-building.webp',
+  '/images/students-group-pavilion.webp',
 ]
 
-/** Same key for a photo and its near-identical "-2" copy, wherever it is hosted. */
+/**
+ * Same key for a photo and its near-identical "-2" copy, wherever it is hosted.
+ * The extension is ignored, so an older saved ".jpeg" path matches its ".webp".
+ */
 export function photoKey(src: string) {
   const file = src.split('?')[0].split('/').pop() || src
-  return file.toLowerCase().replace(/-2(\.[a-z]+)$/, '$1')
+  return file.toLowerCase().replace(/\.[a-z]+$/, '').replace(/-2$/, '')
 }
 
 export class PhotoPicker {

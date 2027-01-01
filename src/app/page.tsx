@@ -19,10 +19,10 @@ import {
 export const dynamic = 'force-dynamic'
 
 const HERO_PHOTOS = [
-  '/images/students-large-group-photo.jpeg',
-  '/images/students-uniform-outdoor-group.jpeg',
-  '/images/students-cultural-day.jpeg',
-  '/images/students-group-pavilion.jpeg',
+  '/images/students-large-group-photo.webp',
+  '/images/students-uniform-outdoor-group.webp',
+  '/images/students-cultural-day.webp',
+  '/images/students-group-pavilion.webp',
 ]
 
 // Shown first in the hero, ahead of the Content Studio slides. They are tall
@@ -34,14 +34,14 @@ const FEATURED_SLIDES = [
 ]
 
 const GALLERY_PHOTOS = [
-  { src: '/images/students-uniform-badges.jpeg', alt: 'Students proudly showing school badges', caption: 'Royal pride' },
-  { src: '/images/student-field-trip-tree.jpeg', alt: 'Student on a field trip', caption: 'Beyond the classroom' },
-  { src: '/images/students-preschool-twins.jpeg', alt: 'Two pre-school girls in uniform', caption: 'Our youngest royals' },
-  { src: '/images/students-preschool-lunch-group.jpeg', alt: 'Pre-school students sharing lunch', caption: 'Shared meals' },
-  { src: '/images/students-outdoor-play-1.jpeg', alt: 'Children playing outdoors', caption: 'Play time' },
-  { src: '/images/student-field-trip-bench-2.jpeg', alt: 'Young student on a field trip', caption: 'Field trip explorer' },
-  { src: '/images/students-preschool-cubbies.jpeg', alt: 'Pre-school students at their cubbies', caption: 'Practical life' },
-  { src: '/images/students-bench-outdoor.jpeg', alt: 'Students together outdoors', caption: 'Friends for life' },
+  { src: '/images/students-uniform-badges.webp', alt: 'Students proudly showing school badges', caption: 'Royal pride' },
+  { src: '/images/student-field-trip-tree.webp', alt: 'Student on a field trip', caption: 'Beyond the classroom' },
+  { src: '/images/students-preschool-twins.webp', alt: 'Two pre-school girls in uniform', caption: 'Our youngest royals' },
+  { src: '/images/students-preschool-lunch-group.webp', alt: 'Pre-school students sharing lunch', caption: 'Shared meals' },
+  { src: '/images/students-outdoor-play-1.webp', alt: 'Children playing outdoors', caption: 'Play time' },
+  { src: '/images/student-field-trip-bench-2.webp', alt: 'Young student on a field trip', caption: 'Field trip explorer' },
+  { src: '/images/students-preschool-cubbies.webp', alt: 'Pre-school students at their cubbies', caption: 'Practical life' },
+  { src: '/images/students-bench-outdoor.webp', alt: 'Students together outdoors', caption: 'Friends for life' },
 ]
 
 export default async function HomePage() {
@@ -75,8 +75,8 @@ export default async function HomePage() {
 
   const philosophyPhotos = photos.pickMany(PHILOSOPHY_PHOTOS, 3)
   const whyUsPhotos = WHY_US_REASONS.map((reason) => photos.pick(reason.photos))
-  const testimonialsPhoto = photos.pick(['/images/students-group-celebration.jpeg'])
-  const ctaPhoto = photos.pick(['/images/students-outdoor-play-2.jpeg', '/images/students-outdoor-play-1.jpeg'])
+  const testimonialsPhoto = photos.pick(['/images/students-group-celebration.webp'])
+  const ctaPhoto = photos.pick(['/images/students-outdoor-play-2.webp', '/images/students-outdoor-play-1.webp'])
   const gallery = galleryItems.length ? cmsGallery : photos.unique(GALLERY_PHOTOS, (item) => item.src)
 
   return (

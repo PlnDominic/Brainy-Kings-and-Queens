@@ -24,11 +24,11 @@ const steps = [
 
 /** Preferred photos for the strip above the form, in order. */
 const STRIP_PHOTOS = [
-  '/images/students-preschool-standing.jpeg',
-  '/images/students-uniform-badges.jpeg',
-  '/images/students-outdoor-play-1.jpeg',
-  '/images/students-smiling-closeup.jpeg',
-  '/images/students-preschool-twins.jpeg',
+  '/images/students-preschool-standing.webp',
+  '/images/students-uniform-badges.webp',
+  '/images/students-outdoor-play-1.webp',
+  '/images/students-smiling-closeup.webp',
+  '/images/students-preschool-twins.webp',
 ]
 
 export default async function AdmissionsPage() {
@@ -44,7 +44,7 @@ export default async function AdmissionsPage() {
 
   // No photo appears twice on this page; the Content Studio hero photo takes priority.
   const picker = new PhotoPicker()
-  const heroPhoto = heroSection?.image_url || '/images/student-uniform-portrait.jpeg'
+  const heroPhoto = heroSection?.image_url || '/images/student-uniform-portrait.webp'
   picker.claim(heroPhoto)
   const stripPhotos = picker.pickMany(STRIP_PHOTOS, 4)
 
