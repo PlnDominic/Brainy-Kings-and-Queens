@@ -25,6 +25,14 @@ const HERO_PHOTOS = [
   '/images/students-group-pavilion.jpeg',
 ]
 
+// Shown first in the hero, ahead of the Content Studio slides. They are tall
+// photos, so `position` keeps the faces in view on wide screens.
+const FEATURED_SLIDES = [
+  { src: '/images/hero-week-school-group.webp', alt: 'Pupils in uniform gathered by the Brainy Kings and Queens Week posters', position: '50% 43%' },
+  { src: '/images/hero-week-career-costumes.webp', alt: 'Pupils dressed as a doctor, soldiers and other grown-ups', position: '50% 34%' },
+  { src: '/images/hero-week-cultural-wear.webp', alt: 'Young pupils in traditional and print outfits on the red carpet', position: '50% 40%' },
+]
+
 const GALLERY_PHOTOS = [
   { src: '/images/students-uniform-badges.jpeg', alt: 'Students proudly showing school badges', caption: 'Royal pride' },
   { src: '/images/student-field-trip-tree.jpeg', alt: 'Student on a field trip', caption: 'Beyond the classroom' },
@@ -50,9 +58,10 @@ export default async function HomePage() {
   // Photos added in the Content Studio come first; built-in photos fill the rest
   // without repeating anything already on the page.
   const photos = new PhotoPicker()
-  const heroSlides = slides.length
+  const otherSlides = slides.length
     ? photos.unique(slides.map((slide) => ({ id: slide.id, src: slide.image_url, alt: slide.alt_text })), (slide) => slide.src)
     : photos.pickMany(HERO_PHOTOS, 4).map((src) => ({ src, alt: 'Students at Brainy Kings & Queens' }))
+  const heroSlides = [...FEATURED_SLIDES, ...otherSlides]
 
   const programItems = programs.length
     ? programs.map((program) => ({ id: program.id, level: program.level, age: program.age_range, tagline: program.tagline, icon: program.icon, image: program.image_url }))

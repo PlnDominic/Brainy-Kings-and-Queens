@@ -8,7 +8,7 @@ import { heroContainer, heroItem } from '@/lib/animations'
 import type { Database } from '@/types/database'
 
 type PageSection = Database['public']['Tables']['page_sections']['Row']
-export type Slide = { id?: string; src: string; alt: string }
+export type Slide = { id?: string; src: string; alt: string; position?: string }
 
 const SLIDE_DURATION = 6000
 
@@ -50,7 +50,7 @@ export default function Hero({ slides, section }: { slides: Slide[]; section?: P
               animate={{ scale: 1 }}
               transition={{ duration: SLIDE_DURATION / 1000 + 1.5, ease: 'linear' }}
             >
-              <Image src={slides[current].src} alt={slides[current].alt} fill sizes="100vw" className="object-cover" priority={current === 0} />
+              <Image src={slides[current].src} alt={slides[current].alt} fill sizes="100vw" className="object-cover" style={{ objectPosition: slides[current].position }} priority={current === 0} />
             </motion.div>
           </motion.div>
         </AnimatePresence>
