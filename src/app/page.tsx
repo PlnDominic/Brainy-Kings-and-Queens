@@ -3,6 +3,7 @@ import Philosophy, { PHILOSOPHY_PHOTOS } from '@/components/home/Philosophy'
 import Programs, { FALLBACK_PROGRAMS } from '@/components/home/Programs'
 import WhyUs, { WHY_US_REASONS } from '@/components/home/WhyUs'
 import Gallery from '@/components/home/Gallery'
+import WeekHighlights from '@/components/home/WeekHighlights'
 import Testimonials from '@/components/home/Testimonials'
 import AdmissionsCta from '@/components/home/AdmissionsCta'
 import { PhotoPicker } from '@/lib/photos'
@@ -74,6 +75,7 @@ export default async function HomePage() {
       <Hero slides={heroSlides} section={section('hero')} />
       <Philosophy section={section('mission')} photos={philosophyPhotos} />
       <Programs items={programItems} section={section('programs')} />
+      <WeekHighlights />
       <WhyUs images={whyUsPhotos} />
       {gallery.length > 0 && <Gallery photos={gallery} section={section('gallery')} />}
       <Testimonials testimonials={testimonials} section={section('testimonials')} image={testimonialsPhoto} />
