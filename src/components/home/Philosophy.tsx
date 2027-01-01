@@ -8,11 +8,11 @@ type PageSection = Database['public']['Tables']['page_sections']['Row']
 
 /** Preferred photos for the collage, in order. */
 export const PHILOSOPHY_PHOTOS = [
-  '/images/students-montessori-classroom.jpeg',
-  '/images/students-playground-trampoline.jpeg',
-  '/images/teacher-student-mentorship.jpeg',
-  '/images/students-outdoor-play-2.jpeg',
-  '/images/students-bench-outdoor.jpeg',
+  '/images/students-montessori-classroom.webp',
+  '/images/students-playground-trampoline.webp',
+  '/images/teacher-student-mentorship.webp',
+  '/images/students-outdoor-play-2.webp',
+  '/images/students-bench-outdoor.webp',
 ]
 
 export default function Philosophy({ section, photos }: { section?: PageSection; photos: string[] }) {

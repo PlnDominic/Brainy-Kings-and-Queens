@@ -6,6 +6,11 @@ const supabaseHostname = process.env.NEXT_PUBLIC_SUPABASE_URL
 
 const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
+  // The built-in photos were JPEGs. Content already saved in the database may
+  // still point at the old paths, so serve the WebP copy for them.
+  async rewrites() {
+    return [{ source: '/images/:name.jpeg', destination: '/images/:name.webp' }]
+  },
   images: {
     remotePatterns: [
       {

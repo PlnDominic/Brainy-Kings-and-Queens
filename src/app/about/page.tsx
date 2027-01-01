@@ -34,24 +34,24 @@ const values = [
 ]
 
 const VALUE_PHOTOS = [
-  '/images/student-uniform-portrait.jpeg',
-  '/images/students-classroom-primary.jpeg',
-  '/images/students-uniform-outdoor-group.jpeg',
-  '/images/students-teacher-outdoor.jpeg',
+  '/images/student-uniform-portrait.webp',
+  '/images/students-classroom-primary.webp',
+  '/images/students-uniform-outdoor-group.webp',
+  '/images/students-teacher-outdoor.webp',
 ]
 
 const aboutGalleryDefaults = [
-  { src: '/images/students-group-pavilion.jpeg', alt: 'Students at the school pavilion', caption: 'The Pavilion' },
-  { src: '/images/students-preschool-cubbies.jpeg', alt: 'Pre-school students organising their belongings', caption: 'Practical Life' },
-  { src: '/images/students-preschool-lunch-closeup.jpeg', alt: 'Pre-school children enjoying lunch at school', caption: 'Nourished & Cared For' },
-  { src: '/images/teacher-student-mentorship.jpeg', alt: 'A teacher guiding a student', caption: 'Guided, Not Lectured' },
-  { src: '/images/students-montessori-classroom.jpeg', alt: 'Children in the Montessori classroom', caption: 'Learning by Doing' },
-  { src: '/images/students-field-trip-bench.jpeg', alt: 'Students on a field trip', caption: 'Friends for Life' },
-  { src: '/images/students-playground-trampoline.jpeg', alt: 'Students playing on the trampoline', caption: 'Play Time' },
-  { src: '/images/students-preschool-twins.jpeg', alt: 'Two pre-school girls in uniform', caption: 'Our Youngest Royals' },
-  { src: '/images/student-field-trip-tree.jpeg', alt: 'Student on a field trip', caption: 'Field Trips' },
-  { src: '/images/students-outdoor-play-2.jpeg', alt: 'Children playing outdoors', caption: 'Outdoor Learning' },
-  { src: '/images/students-preschool-lunch-group.jpeg', alt: 'Pre-school students sharing lunch', caption: 'Shared Meals' },
+  { src: '/images/students-group-pavilion.webp', alt: 'Students at the school pavilion', caption: 'The Pavilion' },
+  { src: '/images/students-preschool-cubbies.webp', alt: 'Pre-school students organising their belongings', caption: 'Practical Life' },
+  { src: '/images/students-preschool-lunch-closeup.webp', alt: 'Pre-school children enjoying lunch at school', caption: 'Nourished & Cared For' },
+  { src: '/images/teacher-student-mentorship.webp', alt: 'A teacher guiding a student', caption: 'Guided, Not Lectured' },
+  { src: '/images/students-montessori-classroom.webp', alt: 'Children in the Montessori classroom', caption: 'Learning by Doing' },
+  { src: '/images/students-field-trip-bench.webp', alt: 'Students on a field trip', caption: 'Friends for Life' },
+  { src: '/images/students-playground-trampoline.webp', alt: 'Students playing on the trampoline', caption: 'Play Time' },
+  { src: '/images/students-preschool-twins.webp', alt: 'Two pre-school girls in uniform', caption: 'Our Youngest Royals' },
+  { src: '/images/student-field-trip-tree.webp', alt: 'Student on a field trip', caption: 'Field Trips' },
+  { src: '/images/students-outdoor-play-2.webp', alt: 'Children playing outdoors', caption: 'Outdoor Learning' },
+  { src: '/images/students-preschool-lunch-group.webp', alt: 'Pre-school students sharing lunch', caption: 'Shared Meals' },
 ]
 
 export default async function AboutPage() {
@@ -70,17 +70,17 @@ export default async function AboutPage() {
 
   // No photo appears twice on this page; Content Studio photos take priority.
   const picker = new PhotoPicker()
-  const heroPhoto = heroSection?.image_url || '/images/students-group-celebration.jpeg'
+  const heroPhoto = heroSection?.image_url || '/images/students-group-celebration.webp'
   picker.claim(heroPhoto)
-  const storyPhoto = storySection?.image_url || '/images/students-cultural-day.jpeg'
+  const storyPhoto = storySection?.image_url || '/images/students-cultural-day.webp'
   picker.claim(storyPhoto)
   const cmsGallery = picker.unique(
     galleryItems.map((item) => ({ src: item.image_url, alt: item.alt_text, caption: item.caption })),
     (item) => item.src,
   )
-  const storySecondPhoto = picker.pick(['/images/students-smiling-closeup.jpeg', '/images/students-bench-outdoor.jpeg'])
+  const storySecondPhoto = picker.pick(['/images/students-smiling-closeup.webp', '/images/students-bench-outdoor.webp'])
   const valuePhotos = picker.pickMany(VALUE_PHOTOS, displayValues.length)
-  const ctaPhoto = picker.pick(['/images/students-uniform-badges.jpeg', '/images/students-teacher-outdoor.jpeg'])
+  const ctaPhoto = picker.pick(['/images/students-uniform-badges.webp', '/images/students-teacher-outdoor.webp'])
   const galleryPhotos = [...cmsGallery, ...picker.unique(aboutGalleryDefaults, (item) => item.src)]
   // The mosaic is laid out in groups of five.
   const photos = galleryPhotos.slice(0, galleryPhotos.length >= 5 ? galleryPhotos.length - (galleryPhotos.length % 5) : galleryPhotos.length)

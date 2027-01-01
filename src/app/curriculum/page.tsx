@@ -21,19 +21,19 @@ const programs = [
     number: '01', level: 'Pre-School', age: 'Ages 2.5 – 5', tagline: 'The Prepared Environment',
     description: 'Hands-on materials for early literacy and independence.',
     subjects: ['Sensorial Learning', 'Practical Life Skills', 'Phonetic Reading', 'Basic Mathematics', 'Emotional Self-Regulation'],
-    icon: 'child_care', image: '/images/students-preschool-standing.jpeg',
+    icon: 'child_care', image: '/images/students-preschool-standing.webp',
   },
   {
     number: '02', level: 'Primary', age: 'Grades 1 – 6', tagline: 'Growing Minds',
     description: 'Confident, curious thinkers through hands-on projects.',
     subjects: ['Literacy & Creative Writing', 'Mathematics & Sciences', 'Computational Thinking', 'Public Speaking & Debate', 'Research & Leadership Projects'],
-    icon: 'auto_stories', image: '/images/students-classroom-fun.jpeg',
+    icon: 'auto_stories', image: '/images/students-classroom-fun.webp',
   },
   {
     number: '03', level: 'Junior High', age: 'JHS 1 – 3', tagline: 'Excellence & Achievement',
     description: 'Core subjects and BECE preparation for secondary success.',
     subjects: ['English Language & Literature', 'Mathematics & Integrated Science', 'ICT & Computing', 'Social & Civic Studies', 'BECE Examination Preparation'],
-    icon: 'military_tech', image: '/images/students-teacher-outdoor.jpeg',
+    icon: 'military_tech', image: '/images/students-teacher-outdoor.webp',
   },
 ]
 
@@ -46,14 +46,14 @@ const principles = [
 
 /** Preferred photos for the classroom strip, in order. */
 const CLASSROOM_PHOTOS = [
-  '/images/students-montessori-classroom.jpeg',
-  '/images/students-preschool-cubbies.jpeg',
-  '/images/teacher-student-mentorship.jpeg',
-  '/images/students-preschool-lunch-closeup.jpeg',
-  '/images/students-classroom-fun.jpeg',
-  '/images/students-classroom-primary.jpeg',
-  '/images/students-preschool-twins.jpeg',
-  '/images/students-preschool-lunch-group.jpeg',
+  '/images/students-montessori-classroom.webp',
+  '/images/students-preschool-cubbies.webp',
+  '/images/teacher-student-mentorship.webp',
+  '/images/students-preschool-lunch-closeup.webp',
+  '/images/students-classroom-fun.webp',
+  '/images/students-classroom-primary.webp',
+  '/images/students-preschool-twins.webp',
+  '/images/students-preschool-lunch-group.webp',
 ]
 
 export default async function CurriculumPage() {
@@ -80,13 +80,13 @@ export default async function CurriculumPage() {
 
   // No photo appears twice on this page; Content Studio photos take priority.
   const picker = new PhotoPicker()
-  const heroPhoto = heroSection?.image_url || '/images/school-building.jpeg'
+  const heroPhoto = heroSection?.image_url || '/images/school-building.webp'
   picker.claim(heroPhoto)
   displayPrograms.forEach((program) => picker.claim(program.image))
-  const quotePhoto = quoteSection?.image_url || picker.pick(['/images/students-classroom-primary.jpeg'])
+  const quotePhoto = quoteSection?.image_url || picker.pick(['/images/students-classroom-primary.webp'])
   picker.claim(quotePhoto)
   const stripPhotos = picker.pickMany(CLASSROOM_PHOTOS, 6)
-  const ctaPhoto = picker.pick(['/images/students-smiling-closeup.jpeg', '/images/students-uniform-badges.jpeg'])
+  const ctaPhoto = picker.pick(['/images/students-smiling-closeup.webp', '/images/students-uniform-badges.webp'])
 
   return (
     <main>

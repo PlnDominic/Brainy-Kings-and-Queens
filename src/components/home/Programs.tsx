@@ -13,15 +13,15 @@ export type ProgramCard = { id: string; level: string; age: string; tagline: str
 export const FALLBACK_PROGRAMS: ProgramCard[] = [
   {
     id: 'pre-school', level: 'Pre-School', age: 'Ages 2.5 – 5', tagline: 'The Prepared Environment',
-    icon: 'child_care', image: '/images/students-preschool-standing.jpeg',
+    icon: 'child_care', image: '/images/students-preschool-standing.webp',
   },
   {
     id: 'primary', level: 'Primary', age: 'Grades 1 – 6', tagline: 'Growing Minds',
-    icon: 'auto_stories', image: '/images/students-classroom-fun.jpeg',
+    icon: 'auto_stories', image: '/images/students-classroom-fun.webp',
   },
   {
     id: 'jhs', level: 'Junior High', age: 'JHS 1 – 3', tagline: 'Excellence & Achievement',
-    icon: 'military_tech', image: '/images/students-teacher-outdoor.jpeg',
+    icon: 'military_tech', image: '/images/students-teacher-outdoor.webp',
   },
 ]
 

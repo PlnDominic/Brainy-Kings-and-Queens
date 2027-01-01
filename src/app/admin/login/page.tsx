@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
   return (
     <div className="grid min-h-screen bg-[#FCF9F9] lg:grid-cols-[1.1fr_1fr]">
       <div className="relative hidden overflow-hidden bg-[#2A0C0C] lg:block">
-        <Image src="/images/students-large-group-photo.jpeg" alt="" fill sizes="55vw" className="object-cover opacity-50" priority />
+        <Image src="/images/students-large-group-photo.webp" alt="" fill sizes="55vw" className="object-cover opacity-50" priority />
         <div className="absolute inset-0 bg-[#2A0C0C]/65" />
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
           <Link href="/" className="flex items-center gap-3">

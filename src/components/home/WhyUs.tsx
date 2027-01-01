@@ -6,12 +6,12 @@ import StaggerItem from '@/components/StaggerItem'
 import { Eyebrow, Wave } from './decor'
 
 export const WHY_US_REASONS = [
-  { icon: 'menu_book', title: 'Montessori curriculum', photos: ['/images/students-classroom-primary.jpeg', '/images/students-montessori-classroom.jpeg', '/images/students-preschool-cubbies.jpeg'] },
-  { icon: 'diversity_1', title: 'Small classes', photos: ['/images/students-classroom-fun.jpeg', '/images/students-preschool-lunch-closeup.jpeg', '/images/students-preschool-twins.jpeg'] },
-  { icon: 'verified_user', title: 'Safe, caring campus', photos: ['/images/students-school-building-front.jpeg', '/images/school-building.jpeg', '/images/students-group-pavilion.jpeg'] },
-  { icon: 'workspace_premium', title: 'Qualified teachers', photos: ['/images/teacher-student-mentorship.jpeg', '/images/students-teacher-outdoor.jpeg'] },
-  { icon: 'forest', title: 'Learning beyond walls', photos: ['/images/students-field-trip-bench.jpeg', '/images/student-field-trip-tree.jpeg', '/images/students-bench-outdoor.jpeg'] },
-  { icon: 'palette', title: 'Culture & creativity', photos: ['/images/students-cultural-day.jpeg', '/images/students-group-celebration.jpeg', '/images/students-uniform-badges.jpeg'] },
+  { icon: 'menu_book', title: 'Montessori curriculum', photos: ['/images/students-classroom-primary.webp', '/images/students-montessori-classroom.webp', '/images/students-preschool-cubbies.webp'] },
+  { icon: 'diversity_1', title: 'Small classes', photos: ['/images/students-classroom-fun.webp', '/images/students-preschool-lunch-closeup.webp', '/images/students-preschool-twins.webp'] },
+  { icon: 'verified_user', title: 'Safe, caring campus', photos: ['/images/students-school-building-front.webp', '/images/school-building.webp', '/images/students-group-pavilion.webp'] },
+  { icon: 'workspace_premium', title: 'Qualified teachers', photos: ['/images/teacher-student-mentorship.webp', '/images/students-teacher-outdoor.webp'] },
+  { icon: 'forest', title: 'Learning beyond walls', photos: ['/images/students-field-trip-bench.webp', '/images/student-field-trip-tree.webp', '/images/students-bench-outdoor.webp'] },
+  { icon: 'palette', title: 'Culture & creativity', photos: ['/images/students-cultural-day.webp', '/images/students-group-celebration.webp', '/images/students-uniform-badges.webp'] },
 ]
 
 export default function WhyUs({ images }: { images: string[] }) {
